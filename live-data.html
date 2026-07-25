@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Quality Monitoring</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+    <!-- Background Video -->
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="sea.mp4" type="video/mp4">
+    </video>
+
+<div class="data-item">
+    <span class="label">Division</span>
+    <select id="division">
+        <option>Division 1</option>
+        <option>Division 2</option>
+    </select>
+</div>
+
+<div class="data-item">
+    <span class="label">Area</span>
+    <select id="area">
+        <option>Kumaran Nagar</option>
+        <option>Kurinji Nagar</option>
+        <option>Pakkamudayanpet</option>
+    </select>
+</div>
+
+<div class="data-item">
+    <span class="label">From Date</span>
+    <input type="date" id="fromDate">
+</div>
+
+<div class="data-item">
+    <span class="label">To Date</span>
+    <input type="date" id="toDate">
+</div>
+
+<button id="getReportBtn">Get Report</button>
+<p id="statusMessage"></p>
+<hr>
+
+<div id="reportSection" style="display:none;">
+
+    <div class="data-item">
+        <span class="label">pH</span>
+        <span id="phValue">-</span>
+    </div>
+
+    <div class="data-item">
+        <span class="label">TDS</span>
+        <span id="tdsValue">-</span>
+    </div>
+
+    <div class="data-item">
+        <span class="label">Turbidity</span>
+        <span id="turbidityValue">-</span>
+    </div>
+
+    <div class="data-item">
+        <span class="label">Flow Rate</span>
+        <span id="flowRateValue">-</span>
+    </div>
+
+    <div class="data-item">
+        <span class="label">Pressure</span>
+        <span id="pressureValue">-</span>
+    </div>
+
+    <div class="data-item">
+        <span class="label">EC</span>
+        <span id="ecValue">-</span>
+    </div>
+
+    <div class="data-item">
+        <span class="label">Acid Level</span>
+        <span id="acidLevelValue">-</span>
+    </div>
+
+</div>
+
+<script src="google-sheet.js"></script>
+<script >
+    document.getElementById("getReportBtn")
+.addEventListener("click", async () => {
+
+    const division =
+    document.getElementById("division").value;
+
+    const area =
+    document.getElementById("area").value;
+
+    const fromDate =
+    document.getElementById("fromDate").value;
+
+    const toDate =
+    document.getElementById("toDate").value;
+
+  if(
+    !division ||
+    !area ||
+    !fromDate
+){
+    alert("Please fill required fields");
+    return;
+}
+    document.getElementById("statusMessage")
+    .textContent = "Generating Report...";
+
+    document.getElementById("reportSection")
+    .style.display = "block";
+
+    const selectedDate = new Date(fromDate);
+    const today = new Date();
+
+    today.setHours(0,0,0,0);
+
+if(selectedDate < today){
+
+    document.getElementById("statusMessage")
+    .textContent = "Loaded Historical Data";
+
+    loadFutureData(fromDate, toDate);
+    document.getElementById("statusMessage")
+    .textContent = "Loaded Historical Data";
+
+}else{
+
+    document.getElementById("statusMessage")
+    .textContent = "Loading Live Data";
+
+    loadFutureData();
+    document.getElementById("statusMessage")
+    .textContent = "Loaded Live Data";
+
+}
+
+});
+</script>
+</body>
+</html>
