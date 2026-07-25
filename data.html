@@ -224,35 +224,33 @@ ${new Date().toLocaleString()}</p>
 `;
 } else {
 
-  const totalDemand = filtered.reduce(
-(sum,item)=>sum + Number(item["Actual Limit (LPCD 135)"]),0);
+const averageSupply = Math.round(
+    filtered.reduce((sum,item)=>sum + Number(item["Consumption"]),0)
+    / filtered.length
+);
 
-const totalSupply = filtered.reduce(
-(sum,item)=>sum + Number(item["Consumption"]),0);
+resultDiv.innerHTML = `
+<div class="report-card">
 
-    const averageSupply = Math.round(totalSupply / filtered.length);
+<h2>💧 Water Report</h2>
 
-    resultDiv.innerHTML = `
-        <h2>Water Report</h2>
+<p><strong>Division :</strong> ${division}</p>
 
-        <p><strong>Division :</strong> ${division}</p>
+<p><strong>Area :</strong> ${area}</p>
 
-        <p><strong>Area :</strong> ${area}</p>
+<p><strong>From :</strong> ${startDate}</p>
 
-        <p><strong>From :</strong> ${startDate}</p>
+<p><strong>To :</strong> ${endDate}</p>
 
-        <p><strong>To :</strong> ${endDate}</p>
+<p><strong>Average Water Consumption :</strong>
+${averageSupply} Litres/day</p>
 
-        <p><strong>Total Water Demand :</strong> ${Math.round(totalDemand)} Litres</p>
+</div>
 
-        <p><strong>Total Water Supplied :</strong> ${Math.round(totalSupply)} Litres</p>
-
-        <p><strong>Average Supply :</strong> ${averageSupply} Litres/day</p>
-
-        <div class="chart-card">
+<div class="chart-card">
     <canvas id="myChart"></canvas>
 </div>
-    `;
+`;
 
     const labels = filtered.map(item => item.Date);
     const demand = filtered.map(
